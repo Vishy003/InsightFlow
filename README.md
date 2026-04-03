@@ -76,11 +76,3 @@ After running the project, you should have:
 
 ---
 
-## Resume Positioning
-
-This project is suitable for internship-style backend ML bullets because it demonstrates:
-
-- Python data pipelines for structured datasets
-- Classification model development
-- Data quality and debugging checks
-- Automated testing and coverage reporting
