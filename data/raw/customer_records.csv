@@ -1,0 +1,17 @@
+record_id,age,monthly_spend,support_tickets,account_tenure_months,region,device_type,is_active,label
+R001,25,120,1,14,West,mobile,true,1
+R002,38,45,5,9,East,desktop,false,0
+R003,29,110,2,12,West,mobile,true,1
+R004,41,55,4,8,South,desktop,false,0
+R005,34,130,1,16,Midwest,tablet,true,1
+R006,46,60,5,7,East,desktop,false,0
+R007,31,125,2,15,West,mobile,true,1
+R008,43,52,4,9,South,desktop,false,0
+R009,27,118,1,13,West,tablet,true,1
+R010,48,58,5,6,East,desktop,false,0
+R011,35,135,1,18,Midwest,mobile,true,1
+R012,44,62,4,8,South,desktop,false,0
+R013,30,122,2,14,West,mobile,true,1
+R014,47,59,5,7,East,desktop,false,0
+R015,33,128,1,17,Midwest,tablet,true,1
+R016,45,57,4,8,South,desktop,false,0
