@@ -1,8 +1,17 @@
-# TechefficioAIBackendPipeline
+# InsightFlow Backend ML Pipeline
 
 ## Project Overview
 
 This project simulates an AI backend internship workflow focused on structured data processing, classification, debugging, and automated testing.
+
+## What a reviewer should understand first
+
+InsightFlow is a backend ML workflow that takes raw operational data, prepares it, trains a classifier, evaluates the result, and checks the pipeline with tests. It is meant to show the engineering around ML, not only a notebook experiment.
+
+- **Who uses it:** a backend ML engineer, data engineer, or internship reviewer looking for reproducible ML code.
+- **Problem it solves:** ML demos often fail because data cleaning, debugging checks, model artifacts, and evaluation outputs are not organized as a repeatable pipeline.
+- **What to try:** run the prepare, train, evaluate, and test commands in order. Then inspect `models/`, `data/processed/`, and `results/`.
+- **What makes it SWE-level:** separate pipeline modules, command-line interfaces, validation/debug utilities, generated artifacts, and coverage reporting.
 
 It includes:
 
@@ -19,7 +28,7 @@ The goal is to present a project that reflects backend ML engineering work in a 
 ## Repository Structure
 
 ```text
-TechefficioAIBackendPipeline/
+InsightFlow/
 ├── data/
 │   ├── raw/                         # Raw CSV input
 │   ├── processed/                   # Cleaned datasets created by scripts
@@ -75,4 +84,3 @@ After running the project, you should have:
 - Coverage results in `results/coverage.json`
 
 ---
-
