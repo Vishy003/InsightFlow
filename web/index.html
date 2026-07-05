@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InsightFlow Customer Risk Studio</title>
+    <style>
+      :root { color-scheme: light; --ink:#152033; --muted:#64748b; --line:#d7e2ee; --violet:#6d28d9; --blue:#2563eb; --green:#059669; --paper:rgba(255,255,255,.92); }
+      * { box-sizing: border-box; }
+      body { margin:0; min-height:100vh; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(circle at 14% 8%,rgba(109,40,217,.14),transparent 28rem),radial-gradient(circle at 86% 18%,rgba(37,99,235,.16),transparent 30rem),linear-gradient(135deg,#fbfcff,#eff6ff 48%,#f5f3ff); }
+      main { width:min(1180px,calc(100% - 32px)); margin:0 auto; padding:30px 0 42px; }
+      header { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; align-items:stretch; }
+      .hero,.panel,.step,.metric { border:1px solid rgba(148,163,184,.34); border-radius:8px; background:var(--paper); box-shadow:0 18px 44px rgba(30,41,59,.09); }
+      .hero { padding:28px; }
+      .eyebrow { margin:0 0 10px; color:var(--violet); font-size:12px; font-weight:900; text-transform:uppercase; }
+      h1 { margin:0; font-size:clamp(34px,5vw,64px); line-height:1; letter-spacing:0; }
+      p { color:var(--muted); line-height:1.55; }
+      .panel { padding:18px; }
+      .side { display:grid; gap:12px; }
+      .side span,.metric span { color:var(--muted); font-size:12px; font-weight:900; text-transform:uppercase; }
+      .side strong { display:block; margin-top:6px; font-size:24px; }
+      .steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0; }
+      .step { padding:14px; }
+      .step b { display:grid; width:26px; height:26px; place-items:center; border-radius:999px; color:white; background:linear-gradient(135deg,var(--violet),var(--blue)); font-size:12px; }
+      .step strong { display:block; margin:9px 0 5px; }
+      .workbench { display:grid; grid-template-columns:.92fr 1.08fr; gap:16px; }
+      .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+      .metric { padding:14px; }
+      .metric strong { display:block; margin-top:8px; color:var(--violet); font-size:30px; }
+      .record { border:1px solid var(--line); border-radius:8px; padding:12px; margin-top:10px; background:#f8fafc; }
+      .record strong { display:block; color:#1e293b; }
+      .pill { display:inline-flex; margin-top:7px; border-radius:999px; padding:4px 8px; color:#065f46; background:#dcfce7; font-size:12px; font-weight:800; }
+      .bar { margin-top:12px; }
+      .track { height:12px; border-radius:999px; background:#e2e8f0; overflow:hidden; }
+      .fill { height:100%; background:linear-gradient(90deg,var(--green),var(--blue),var(--violet)); }
+      code { color:#4c1d95; font-weight:800; }
+      @media (max-width:900px){ header,.steps,.workbench,.metrics{grid-template-columns:1fr;} }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <section class="hero">
+          <p class="eyebrow">Backend ML workflow</p>
+          <h1>InsightFlow Customer Risk Studio</h1>
+          <p>A friendly front door for the pipeline that cleans customer records, trains a classifier, evaluates predictions, and saves reproducible artifacts.</p>
+        </section>
+        <aside class="side panel">
+          <div><span>Input</span><strong>customer_records.csv</strong></div>
+          <div><span>Model artifact</span><strong>classifier.joblib</strong></div>
+          <div><span>Review output</span><strong>results/</strong></div>
+        </aside>
+      </header>
+      <section class="steps">
+        <article class="step"><b>1</b><strong>Prepare data</strong><p>Clean records, normalize fields, and create backend-ready features.</p></article>
+        <article class="step"><b>2</b><strong>Train model</strong><p>Fit a reproducible classifier using numeric and categorical features.</p></article>
+        <article class="step"><b>3</b><strong>Evaluate results</strong><p>Generate metrics, prediction preview, and confusion matrix output.</p></article>
+        <article class="step"><b>4</b><strong>Verify with tests</strong><p>Run PyTest to prove the workflow keeps working.</p></article>
+      </section>
+      <section class="workbench">
+        <article class="panel">
+          <h2>What a non-technical reviewer sees</h2>
+          <p>The pipeline answers whether customer records are clean enough, whether a model can be trained, and whether the results can be reviewed without opening a notebook.</p>
+          <div class="record"><strong>Data quality checks</strong><span class="pill">schema + duplicates + missing values</span></div>
+          <div class="record"><strong>Feature engineering</strong><span class="pill">spend per month + support risk flags</span></div>
+          <div class="record"><strong>Model review</strong><span class="pill">accuracy + precision + recall</span></div>
+        </article>
+        <article class="panel">
+          <h2>Pipeline readiness snapshot</h2>
+          <div class="metrics">
+            <div class="metric"><span>Stages</span><strong>4</strong></div>
+            <div class="metric"><span>Artifacts</span><strong>5+</strong></div>
+            <div class="metric"><span>Tests</span><strong>PyTest</strong></div>
+          </div>
+          <div class="bar"><p><code>prepare_data.py</code> creates cleaned records</p><div class="track"><div class="fill" style="width:94%"></div></div></div>
+          <div class="bar"><p><code>train.py</code> saves a model and holdout file</p><div class="track"><div class="fill" style="width:88%"></div></div></div>
+          <div class="bar"><p><code>evaluate.py</code> creates metrics and review charts</p><div class="track"><div class="fill" style="width:91%"></div></div></div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -74,6 +74,12 @@ pytest tests --cov=src --cov-report=term-missing --cov-report=json:results/cover
 
 ---
 
+## Open the Frontend
+
+Open `web/index.html` in your browser for a non-technical walkthrough of the pipeline. It shows the purpose of each step, the artifacts a reviewer should inspect, and why the backend ML workflow is more than a notebook demo.
+
+---
+
 ## Outputs
 
 After running the project, you should have:
