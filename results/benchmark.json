@@ -1,0 +1,7 @@
+{
+  "requests": 300,
+  "successful_requests": 300,
+  "p50_latency_ms": 3.7,
+  "p95_latency_ms": 3.99,
+  "throughput_requests_per_second": 261.43
+}
