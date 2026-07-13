@@ -39,6 +39,7 @@ flowchart LR
 
 * Live customer risk scoring with probability and Low, Medium, or High risk classification
 * Batch CSV validation and scoring for up to 500 records
+* Downloadable sample CSV with 12 ready to score customer records
 * Data quality checks for schema, duplicates, missing values, invalid ranges, and activity values
 * Persistent prediction history and aggregate risk summary in SQLite
 * Model metrics generated only from the untouched holdout set

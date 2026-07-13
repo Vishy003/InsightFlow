@@ -1,0 +1,13 @@
+record_id,age,monthly_spend,support_tickets,account_tenure_months,region,device_type,is_active
+SAMPLE001,24,49.99,1,8,West,mobile,true
+SAMPLE002,37,126.50,4,22,East,desktop,true
+SAMPLE003,52,215.75,8,11,South,mobile,false
+SAMPLE004,29,78.20,2,16,North,tablet,true
+SAMPLE005,45,184.00,6,9,Central,desktop,true
+SAMPLE006,61,242.35,10,5,West,mobile,false
+SAMPLE007,33,96.40,3,28,East,tablet,true
+SAMPLE008,41,162.80,7,13,South,desktop,true
+SAMPLE009,56,228.10,9,7,North,mobile,false
+SAMPLE010,27,64.25,0,19,Central,mobile,true
+SAMPLE011,48,199.90,5,31,West,desktop,true
+SAMPLE012,35,118.60,4,12,East,tablet,false
