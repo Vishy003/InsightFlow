@@ -1,92 +1,96 @@
-# InsightFlow Backend ML Pipeline
+# InsightFlow
 
-## Project Overview
+InsightFlow is a full stack customer risk intelligence application built to demonstrate production style machine learning delivery. It connects a responsive browser dashboard to a FastAPI service, a validated scikit learn inference pipeline, and a persistent SQLite audit history.
 
-This project simulates an AI backend internship workflow focused on structured data processing, classification, debugging, and automated testing.
+This repository is an independent portfolio project inspired by structured data and classification work. It does not contain employer source code or private customer data.
 
-## What a reviewer should understand first
+## Verified results
 
-InsightFlow is a backend ML workflow that takes raw operational data, prepares it, trains a classifier, evaluates the result, and checks the pipeline with tests. It is meant to show the engineering around ML, not only a notebook experiment.
+The current build was trained and tested locally on the deterministic 1,200 record dataset committed to this repository.
 
-- **Who uses it:** a backend ML engineer, data engineer, or internship reviewer looking for reproducible ML code.
-- **Problem it solves:** ML demos often fail because data cleaning, debugging checks, model artifacts, and evaluation outputs are not organized as a repeatable pipeline.
-- **What to try:** run the prepare, train, evaluate, and test commands in order. Then inspect `models/`, `data/processed/`, and `results/`.
-- **What makes it SWE-level:** separate pipeline modules, command-line interfaces, validation/debug utilities, generated artifacts, and coverage reporting.
+| Measure | Verified result |
+| --- | ---: |
+| Training records | 900 |
+| Untouched holdout records | 300 |
+| Holdout accuracy | 76.67 percent |
+| Holdout ROC AUC | 0.7517 |
+| Automated tests | 30 passing |
+| Python test coverage | 99.10 percent |
+| Benchmark requests | 300 of 300 successful |
+| Local p95 latency | 3.99 milliseconds |
+| Local throughput | 261.43 requests per second |
 
-It includes:
+Latency and throughput were measured with the local FastAPI test client and are recorded in `results/benchmark.json`. They are reproducible development measurements, not production load test claims.
 
-- A structured data preprocessing pipeline for backend-ready ML inputs
-- A classification workflow using Scikit-learn
-- Data quality and debugging utilities to catch invalid values and pipeline issues early
-- Automated tests with coverage reporting to improve reliability
-- Notebook and reporting outputs for quick demos
+## Architecture
 
-The goal is to present a project that reflects backend ML engineering work in a clean, reproducible format.
-
----
-
-## Repository Structure
-
-```text
-InsightFlow/
-├── data/
-│   ├── raw/                         # Raw CSV input
-│   ├── processed/                   # Cleaned datasets created by scripts
-│   └── README.md
-├── models/                          # Saved model artifacts
-├── notebooks/
-│   ├── BackendPipelineWalkthrough.ipynb
-│   └── README.md
-├── results/                         # Metrics, reports, and coverage output
-├── src/
-│   ├── prepare_data.py              # Data cleaning and feature generation
-│   ├── debug_checks.py              # Pipeline debugging and validation checks
-│   ├── train.py                     # Classification training script
-│   ├── evaluate.py                  # Model evaluation and plots
-│   └── utils.py                     # Shared helpers
-├── tests/
-│   └── test_pipeline.py             # Pytest coverage for data and model pipeline
-├── requirements.txt
-├── .gitignore
-└── README.md
+```mermaid
+flowchart LR
+    B[Browser dashboard] -->|JSON over REST| A[FastAPI service]
+    A --> V[Pydantic validation]
+    V --> F[Feature engineering]
+    F --> M[Scikit learn model]
+    M --> A
+    A --> D[(SQLite prediction history)]
+    A --> B
 ```
 
----
+## Product capabilities
 
-## Setup
+* Live customer risk scoring with probability and Low, Medium, or High risk classification
+* Batch CSV validation and scoring for up to 500 records
+* Data quality checks for schema, duplicates, missing values, invalid ranges, and activity values
+* Persistent prediction history and aggregate risk summary in SQLite
+* Model metrics generated only from the untouched holdout set
+* Responsive frontend served by the same application origin as the API
+* OpenAPI documentation at `/docs`
+* Docker health checks and GitHub Actions coverage enforcement
+
+## Run locally
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m scripts.bootstrap_demo
+python -m uvicorn app.main:app --reload
 ```
 
----
+Open `http://127.0.0.1:8000` for the dashboard or `http://127.0.0.1:8000/docs` for the API documentation.
 
-## Run the Project
+## Test and benchmark
 
 ```bash
-python src/prepare_data.py --raw_dir data/raw --processed_dir data/processed
-python src/train.py --processed_dir data/processed --models_dir models
-python src/evaluate.py --processed_dir data/processed --models_dir models --results_dir results
-pytest tests --cov=src --cov-report=term-missing --cov-report=json:results/coverage.json
+python -m pytest tests --cov=app --cov=src --cov-report=term-missing --cov-fail-under=95
+python -m scripts.benchmark_api
 ```
 
----
+## Run with Docker
 
-## Open the Frontend
+```bash
+docker compose up --build
+```
 
-Open `web/index.html` in your browser for a non-technical walkthrough of the pipeline. It shows the purpose of each step, the artifacts a reviewer should inspect, and why the backend ML workflow is more than a notebook demo.
+## API surface
 
----
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | Service, model, and database readiness |
+| GET | `/api/model/metrics` | Holdout evaluation metrics |
+| POST | `/api/predict` | Single record inference |
+| POST | `/api/predict/batch` | Batch inference for up to 500 records |
+| POST | `/api/data/quality` | Structured data quality report |
+| GET | `/api/predictions` | Recent persisted predictions |
+| GET | `/api/predictions/summary` | Aggregate prediction statistics |
 
-## Outputs
+## Repository structure
 
-After running the project, you should have:
-
-- Processed features in `data/processed/`
-- Trained model artifacts in `models/`
-- Evaluation reports in `results/`
-- Coverage results in `results/coverage.json`
-
----
+```text
+app/                 FastAPI application, schemas, SQLite store, and frontend
+src/                 Validation, feature engineering, training, and evaluation
+scripts/             Dataset generation, bootstrap, and API benchmark
+tests/               Pipeline, service, persistence, and API integration tests
+data/raw/            Reproducible synthetic source dataset
+.github/workflows/   Continuous integration
+Dockerfile           Production container image
+```
