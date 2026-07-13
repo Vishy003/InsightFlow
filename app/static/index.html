@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="InsightFlow customer risk intelligence dashboard" />
+    <title>InsightFlow | Customer Risk Intelligence</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2312362d%22/><text x=%2232%22 y=%2241%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2225%22 font-weight=%22700%22 fill=%22white%22>IF</text></svg>" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">IF</span><span>InsightFlow</span></div>
+        <p class="eyebrow">Risk intelligence console</p>
+        <nav aria-label="Dashboard sections">
+          <a class="nav-link active" href="#overview">Overview</a>
+          <a class="nav-link" href="#score">Score customer</a>
+          <a class="nav-link" href="#history">Prediction history</a>
+        </nav>
+        <div class="system-card">
+          <span class="status-dot"></span>
+          <div><strong id="system-status">Connecting</strong><small id="model-version">Model loading</small></div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Machine learning operations</p>
+            <h1>Customer risk, made actionable.</h1>
+          </div>
+          <button id="refresh-button" class="secondary-button" type="button">Refresh data</button>
+        </header>
+
+        <section id="overview" class="metric-grid" aria-label="Model metrics">
+          <article class="metric-card"><span>Holdout accuracy</span><strong id="metric-accuracy">—</strong><small>Unseen evaluation set</small></article>
+          <article class="metric-card"><span>ROC AUC</span><strong id="metric-auc">—</strong><small>Ranking quality</small></article>
+          <article class="metric-card"><span>Predictions stored</span><strong id="metric-total">0</strong><small>SQLite audit history</small></article>
+          <article class="metric-card accent"><span>High risk records</span><strong id="metric-high-risk">0</strong><small>Requires follow up</small></article>
+        </section>
+
+        <section class="content-grid">
+          <article id="score" class="panel form-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">Live inference</p><h2>Score a customer</h2></div>
+              <span class="pill">REST connected</span>
+            </div>
+            <form id="prediction-form">
+              <div class="form-grid">
+                <label>Customer ID<input name="record_id" value="DEMO1001" required /></label>
+                <label>Age<input name="age" type="number" min="18" max="100" value="34" required /></label>
+                <label>Monthly spend<input name="monthly_spend" type="number" min="0" step="0.01" value="128" required /></label>
+                <label>Support tickets<input name="support_tickets" type="number" min="0" value="5" required /></label>
+                <label>Tenure in months<input name="account_tenure_months" type="number" min="1" value="14" required /></label>
+                <label>Region<select name="region"><option>West</option><option>East</option><option>North</option><option>South</option><option>Central</option></select></label>
+                <label>Device<select name="device_type"><option>mobile</option><option>desktop</option><option>tablet</option></select></label>
+                <label>Account status<select name="is_active"><option value="true">Active</option><option value="false">Inactive</option></select></label>
+              </div>
+              <button class="primary-button" type="submit">Run risk assessment</button>
+            </form>
+            <div id="prediction-result" class="result-card hidden" aria-live="polite">
+              <div><p class="eyebrow">Prediction result</p><strong id="result-band">—</strong><span id="result-id"></span></div>
+              <div class="gauge"><div id="gauge-fill"></div></div>
+              <strong id="result-probability">—</strong>
+            </div>
+          </article>
+
+          <article class="panel upload-panel">
+            <div class="panel-heading"><div><p class="eyebrow">Batch workflow</p><h2>Upload CSV</h2></div></div>
+            <p>Validate and score up to 500 customer records through the same API used by the live form.</p>
+            <label class="drop-zone" for="csv-file"><span>Choose a CSV file</span><small>Required columns match the scoring form</small></label>
+            <input id="csv-file" type="file" accept=".csv,text/csv" hidden />
+            <div id="upload-status" class="upload-status">No file selected</div>
+          </article>
+        </section>
+
+        <section id="history" class="panel history-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Persistent audit trail</p><h2>Recent predictions</h2></div><span class="pill">SQLite</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Customer</th><th>Probability</th><th>Risk</th><th>Class</th><th>Timestamp</th></tr></thead><tbody id="history-body"><tr><td colspan="5">No predictions yet</td></tr></tbody></table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

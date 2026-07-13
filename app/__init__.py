@@ -1,0 +1,1 @@
+"""InsightFlow web application package."""
