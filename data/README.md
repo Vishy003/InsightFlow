@@ -1,17 +1,11 @@
-# Data Setup
+# Data
 
-Place `customer_records.csv` in `data/raw/`.
+The tracked raw dataset contains 1,200 deterministic synthetic customer records. It is generated from documented statistical distributions and a noisy churn risk function so the application can be reproduced without exposing employer or customer data.
 
-Required columns:
+Processed data is generated locally and excluded from Git. The production model uses a stratified 75 percent training split and a 25 percent untouched holdout split.
 
-- `record_id`
-- `age`
-- `monthly_spend`
-- `support_tickets`
-- `account_tenure_months`
-- `region`
-- `device_type`
-- `is_active`
-- `label`
+Regenerate the dataset with:
 
-`label` is the binary target used for classification.
+```bash
+python -m scripts.generate_demo_data --rows 1200 --seed 42
+```
